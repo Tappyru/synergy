@@ -1,0 +1,15 @@
+data_pipeline_project/
+├── src/                         # Исходный код
+│   ├── core/                   # Ядро системы (конфиг, логирование)
+│   ├── data_loaders/           # Загрузчики данных
+│   ├── data_validators/        # Валидаторы
+│   ├── data_cleaners/          # Очистка данных
+│   ├── data_analyzers/         # Анализ и ML
+│   ├── report_generators/      # Генераторы отчетов
+│   ├── integration/            # Автоматизация и email
+│   └── utils/                  # Вспомогательные утилиты
+├── scripts/                    # Скрипты запуска
+├── data/                       # Данные (raw, processed)
+├── outputs/                    # Результаты (отчеты, логи)
+├── configs/                    # Конфигурационные файлы
+└── tests/                      # Тесты

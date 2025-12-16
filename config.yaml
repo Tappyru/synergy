@@ -1,0 +1,48 @@
+project: 
+  name: "Data Processing Pipeline" 
+  version: "1.0.0" 
+  description: "?????????????????? ??????? ????????? ??????" 
+
+pipeline: 
+  steps: 
+    - load 
+    - validate 
+    - clean 
+    - analyze 
+    - report 
+  stop_on_error: false 
+  log_level: "INFO" 
+
+paths: 
+  data_raw: "./data/raw" 
+  data_processed: "./data/processed" 
+  outputs: "./outputs" 
+  logs: "./outputs/logs" 
+  reports: "./outputs/reports" 
+
+
+analysis:
+  calculate_statistics: true
+  ml_model_type: "random_forest"  # random_forest, linear_regression, decision_tree
+  test_size: 0.2
+
+reporting:
+  formats: ["pdf", "excel", "txt", "json"]
+  email_enabled: false
+  visualization_library: "matplotlib"
+
+email:
+  enabled: false
+  host: "smtp.gmail.com"
+  port: 587
+  username: "${EMAIL_USER}"
+  password: "${EMAIL_PASSWORD}"
+  from_email: "data_pipeline@company.com"
+  to_emails: ["recipient@company.com"]
+  use_tls: true
+  use_ssl: false
+
+scheduler:
+  enabled: true
+  cron_expression: "0 9 * * 1-5"  # Пн-Пт в 9:00 утра
+  run_on_startup: true
